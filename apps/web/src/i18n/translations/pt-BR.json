@@ -6019,6 +6019,7 @@
   "cae675e4fe1f0bae": ["renova em ", ["duration"]],
   "57b9b005b24f55c5": "Texto simples",
   "d09775b3946ffc98": "Assembly",
+  "879e4616c9c496c7": "Swarm",
   "2e90146a23faa738": "Pergunte qualquer coisa. @ arquivos, $ skills, / comandos",
   "33d049d4935616a6": "Menu de contexto",
   "e692e031f82cd6d3": "Editor",
@@ -8434,7 +8435,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitação de alteração", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "solicitação de alteração",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8443,7 +8448,11 @@
           [
             "term",
             "select",
-            { "cr": "solicitações de alteração", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "solicitações de alteração",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -9561,6 +9570,7 @@
   "5ccdfad88d67abce": "Trilha da thread",
   "e250dd3ecc9f364a": ["Abrir a thread principal: ", ["title"]],
   "8db02b98d4297404": ["Ações da thread ", ["title"]],
+  "20384fff0c2a0b00": ["Open swarm board: ", ["title"]],
   "6776c8c65bce6d94": [
     "Nova thread em ",
     {
@@ -9576,6 +9586,7 @@
     },
     " por meio de um ambiente vinculado."
   ],
+  "1435ad11b1e8a56b": "Swarm",
   "01b498bc46bc79d1": ["Pré-visualizar ", ["name"]],
   "8efcc803cb1c777c": "Pré-visualizar imagem",
   "83d23a73a0803165": "Áudio indisponível",
@@ -11538,6 +11549,7 @@
   "fc03ea4f0b8998b7": "Igual a /side",
   "18617c48ad63b6fb": "Criar fork a partir da última resposta",
   "cdba0f49a3696806": "Iniciar uma nova sessão; as mensagens anteriores continuam visíveis",
+  "2d21e55d62fcbde8": "Run a multi-agent T3 swarm with Intelligence model routing",
   "5b64e8bec77304dd": "Executar comando do provedor",
   "e9be2b28ba668425": ["Skill ", ["scope"]],
   "574819fc38a37ad1": "Executar skill do provedor",
@@ -11546,6 +11558,8 @@
   "a43cf2a1a5360b1d": ["Nenhum pull request corresponde a ", ["query"], "."],
   "44de1e00d6788061": "Nenhum pull request encontrado neste repositório.",
   "3dfea5720723bed0": "Não foi possível retomar a thread.",
+  "62d60dc3fa9f0365": "Provide a swarm goal",
+  "bbb235ffe0bc4346": "Type /swarm <goal> to start a swarm, or /swarm board to open an active board.",
   "6d933a30db34b594": "Anotação anexada ao rascunho",
   "e6df81b10404ce9e": "Não é possível enviar agora. Termine a ação atual e depois envie.",
   "02da35530eecabd3": "Ainda enviando sua mensagem anterior.",
@@ -11577,6 +11591,7 @@
   "bae08e8a0a01c39a": "Envie uma mensagem antes de enviar feedback.",
   "7d90f8c7db46c3e9": "Escolha um projeto primeiro",
   "b9d6cc05ed639b3c": "Este rascunho não aponta mais para um projeto disponível.",
+  "f130707794334e08": "Could not start swarm.",
   "6526628c1a28d2a6": "O rascunho mudou enquanto esta mensagem era preparada. Revise e envie novamente.",
   "513b28420718a6d7": "Selecione um branch base antes de enviar no modo Novo worktree.",
   "6a9c2e98a1163321": "Tente novamente ou remova os uploads com falha antes de enviar.",
@@ -13667,7 +13682,17 @@
   "ec4bf0bce12d6b9c": "Vinculando...",
   "3e42814d5a07cf27": "Vincular",
   "2fa87a620c5db1e0": "Vincular pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " quer mesclar em ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " quer mesclar em ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Não foi possível salvar o acesso dos mantenedores",
   "0132728080519974": [
     "Falha ao copiar o link ",
@@ -15326,7 +15351,14 @@
   "90084d8fffa782d8": "Vinculado por você",
   "d7ed527e069220cf": "Criado a partir desta thread",
   "8f6d43742110dd63": "Vinculado pelo agente",
-  "a3d03da7c8b9912e": ["vinculado", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "vinculado",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Encontrado na pilha",
   "edd5611a96a67013": "Dispensado",
   "3d6039f3e56f6448": "Aguardando o estado do host",
@@ -15359,10 +15391,24 @@
   "5f029a6440de2840": "Itens vinculados indisponíveis",
   "f4c3f09d10b451b3": "O ambiente da thread não está disponível.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " vinculado"], "other": [["count"], " vinculados"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " vinculado"],
+        "other": [["count"], " vinculados"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " aberto"], "other": [["count"], " abertos"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " aberto"],
+        "other": [["count"], " abertos"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Acompanhando: o agente é ativado quando as verificações terminam, alguém comenta ou o branch entra em conflito",
   "15a560968264b0ed": "Abrir",
@@ -16055,7 +16101,16 @@
   "e05df18a60c4310e": "Política compartilhada",
   "1a242d5421628927": "Controla se o trabalho em segundo plano pode rodar depois que um intervalo inscrito dispara.",
   "77fdf9a4e5c0285d": "Atualiza o status dos branches remotos em segundo plano.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "segundo", "other": "segundos" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "segundo",
+        "other": "segundos"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalo de saúde dos provedores",
   "bae66b38e31db722": "Atualiza a disponibilidade, as versões e o estado de autenticação dos provedores. As atualizações do catálogo de modelos seguem as verificações de atualização dos provedores.",
   "4105164e21ea3baf": "Monitor de energia do host",
@@ -22122,6 +22177,83 @@
     ["version"],
     " novamente pelo botão de atualização."
   ],
+  "7c24754fe77b45de": ["State: ", ["state"]],
+  "e16f73b99c374735": ["Mention @", ["name"], " in board input"],
+  "2a801bcd2fcbb919": ["Open thread for @", ["name"]],
+  "5bd76305f4733f8e": ["Open @", ["name"], " thread"],
+  "f663931b47ef09fe": ["Switch model with Intelligence for @", ["name"]],
+  "47ba4abd5020e47d": ["Auto-switch model via Intelligence for @", ["name"]],
+  "b2384744c6e73067": ["Kill @", ["name"]],
+  "9752f229199a1d6a": ["Intelligence route: ", ["route"], " (", ["id"], ")"],
+  "7afa10fd2ad7f6cc": ["Intelligence route: ", ["route"]],
+  "49d4969bd88ca8ee": "Intelligence",
+  "8e71f7ba8fae01ff": ["Workspace: ", ["mode"]],
+  "7680399ad5c66a63": "Refresh swarm",
+  "f56b53604bfd63f1": "Swarm roster",
+  "9001188e7643cae8": "Swarm message board",
+  "5b574d2b16bb1fd1": "Steer swarm (@worker ... or @all ...)",
+  "bfd1ca28f164f295": "Post message to swarm board",
+  "d330f91f631adf3f": "Send board message",
+  "6c3a425c2d2d1c26": ["Could not switch model for @", ["name"]],
+  "71863cf3509073cd": ["Could not kill @", ["name"]],
+  "2d8b9f27d45e5423": "Could not post to swarm board",
+  "afd13bfb3a751a4e": "current",
+  "53e4afb7be07334b": [
+    "read #",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "160a94d6afdef668": "Loading swarm board…",
+  "193944f0a85d8bdd": "No active swarm on this thread",
+  "8c670456b721e509": [
+    "Run ",
+    {
+      "t": "span",
+      "i": 1,
+      "c": "/swarm <goal>"
+    },
+    " in the composer to launch a multi-agent T3 swarm with Intelligence model routing."
+  ],
+  "d56748b94899e238": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " working / ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " waiting"
+  ],
+  "0b0605ea6b5efd90": [
+    "· ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " stopped"
+  ],
+  "c56c17965d7fd212": [
+    "· ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " killed"
+  ],
+  "5dcae81467692bcb": "Roster",
+  "8b1235abaa2990e6": "Board Feed",
+  "f587333b56ca441d": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " posts"
+  ],
+  "402ce855c6402f26": "No board messages yet. Use the bar below to post a directive.",
   "9e415f0ae5ad30e1": "Atualização do provedor interrompida",
   "aed147971ae54e39": "Falha ao copiar",
   "6f1987ad33d55517": ["Saturação e brilho de ", ["label"]],
@@ -23403,9 +23535,12 @@
   "0419a86dcbff1088": "beta popout destacar flutuante independente thread janela",
   "1157f537c401b4c1": "Mostrar subagentes",
   "812a2837be6f89a7": "Esta conversa ainda não tem subagentes.",
+  "7061ba946cfacda6": "This thread has no active swarm yet. Run /swarm <goal> to start one.",
   "af78759c2937cec5": "Ainda não há subagentes nesta conversa.",
+  "88b99dfc2e14a1be": "No active swarm in this thread yet.",
   "9a471246c0b75e69": "Subagentes",
   "87c43dba480dd8e0": "Acompanhe e abra os subagentes em execução nesta conversa.",
+  "582515ccfe60f6a3": "Watch and steer the multi-agent swarm board.",
   "37369a29116b293b": "Voltar para subagentes",
   "8d085c9ed0273724": "Parar todo o fluxo de trabalho",
   "e7f34f4a3a1ad8ad": "Parar subagente",
@@ -23736,8 +23871,21 @@
   "a0a40e4f3b7652dd": ["Entradas do ", ["label"]],
   "6bfbb7478e35f0f6": "dicionário",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" via ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " via ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Não foi possível inserir as instruções da habilidade. Escolha um arquivo de habilidade local completo e legível.",
   "c626556267b04869": "O ditado não foi enviado. Proteja ou remova as chaves do rascunho original e envie novamente.",
@@ -23761,11 +23909,21 @@
     " nas configurações de Controle de versão."
   ],
   "a21254b9f28477f8": ["Conta do ", ["label"], " para ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Padrão (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Padrão (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Padrão",
   "9074ac3bf0bf490a": [
     "Este login não está mais conectado, então ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " usa a conta padrão."
   ],
   "4e1b110c75783939": "Remover substituição",

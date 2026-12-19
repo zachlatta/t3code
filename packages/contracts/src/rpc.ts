@@ -537,6 +537,24 @@ import {
 } from "./sourceControl.ts";
 import { VcsError } from "./vcs.ts";
 import { Project, ProjectMutation, ProjectMutationError } from "./project.ts";
+import {
+  SwarmCreateInput,
+  SwarmGetInput,
+  SwarmGetResult,
+  SwarmKillMemberInput,
+  SwarmListInput,
+  SwarmListResult,
+  SwarmMember,
+  SwarmMessage,
+  SwarmPostMessageInput,
+  SwarmRequestError,
+  SwarmSnapshot,
+  SwarmStreamEvent,
+  SwarmSubscribeInput,
+  SwarmSuggestModelsInput,
+  SwarmSuggestModelsResult,
+  SwarmSwitchModelInput,
+} from "./swarm.ts";
 
 export const WS_METHODS = {
   projectsListEntries: "projects.listEntries",
@@ -816,6 +834,15 @@ export const WS_METHODS = {
   subscribeServerLifecycle: "subscribeServerLifecycle",
   subscribeAuthAccess: "subscribeAuthAccess",
   subscribeResourceTelemetry: "subscribeResourceTelemetry",
+
+  swarmGet: "swarm.get",
+  swarmList: "swarm.list",
+  swarmCreate: "swarm.create",
+  swarmPostMessage: "swarm.postMessage",
+  swarmKillMember: "swarm.killMember",
+  swarmSwitchModel: "swarm.switchModel",
+  swarmSuggestModels: "swarm.suggestModels",
+  subscribeSwarm: "subscribeSwarm",
 } as const;
 
 const WsServerUpsertKeybindingRpc = Rpc.make(WS_METHODS.serverUpsertKeybinding, {
@@ -2765,6 +2792,55 @@ const WsSubscribeResourceTelemetryRpc = Rpc.make(WS_METHODS.subscribeResourceTel
   stream: true,
 });
 
+const WsSwarmGetRpc = Rpc.make(WS_METHODS.swarmGet, {
+  payload: SwarmGetInput,
+  success: SwarmGetResult,
+  error: Schema.Union([SwarmRequestError, EnvironmentAuthorizationError]),
+});
+
+const WsSwarmListRpc = Rpc.make(WS_METHODS.swarmList, {
+  payload: SwarmListInput,
+  success: SwarmListResult,
+  error: Schema.Union([SwarmRequestError, EnvironmentAuthorizationError]),
+});
+
+const WsSwarmCreateRpc = Rpc.make(WS_METHODS.swarmCreate, {
+  payload: SwarmCreateInput,
+  success: SwarmSnapshot,
+  error: Schema.Union([SwarmRequestError, EnvironmentAuthorizationError]),
+});
+
+const WsSwarmPostMessageRpc = Rpc.make(WS_METHODS.swarmPostMessage, {
+  payload: SwarmPostMessageInput,
+  success: SwarmMessage,
+  error: Schema.Union([SwarmRequestError, EnvironmentAuthorizationError]),
+});
+
+const WsSwarmKillMemberRpc = Rpc.make(WS_METHODS.swarmKillMember, {
+  payload: SwarmKillMemberInput,
+  success: SwarmMember,
+  error: Schema.Union([SwarmRequestError, EnvironmentAuthorizationError]),
+});
+
+const WsSwarmSwitchModelRpc = Rpc.make(WS_METHODS.swarmSwitchModel, {
+  payload: SwarmSwitchModelInput,
+  success: SwarmMember,
+  error: Schema.Union([SwarmRequestError, EnvironmentAuthorizationError]),
+});
+
+const WsSwarmSuggestModelsRpc = Rpc.make(WS_METHODS.swarmSuggestModels, {
+  payload: SwarmSuggestModelsInput,
+  success: SwarmSuggestModelsResult,
+  error: Schema.Union([SwarmRequestError, EnvironmentAuthorizationError]),
+});
+
+const WsSubscribeSwarmRpc = Rpc.make(WS_METHODS.subscribeSwarm, {
+  payload: SwarmSubscribeInput,
+  success: SwarmStreamEvent,
+  error: Schema.Union([SwarmRequestError, EnvironmentAuthorizationError]),
+  stream: true,
+});
+
 export class RpcScopeAuthorization extends RpcMiddleware.Service<RpcScopeAuthorization>()(
   "t3/contracts/RpcScopeAuthorization",
   { error: EnvironmentAuthorizationError },
@@ -3052,4 +3128,12 @@ export const WsRpcGroup = RpcGroup.make(
   WsOrchestrationV2SubscribeThreadRpc,
   WsOrchestrationV2SubscribeCommandOutputRpc,
   WsOrchestrationV2SubscribePromptSuggestionRpc,
+  WsSwarmGetRpc,
+  WsSwarmListRpc,
+  WsSwarmCreateRpc,
+  WsSwarmPostMessageRpc,
+  WsSwarmKillMemberRpc,
+  WsSwarmSwitchModelRpc,
+  WsSwarmSuggestModelsRpc,
+  WsSubscribeSwarmRpc,
 ).middleware(RpcScopeAuthorization);

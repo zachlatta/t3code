@@ -65,9 +65,13 @@ import {
   type AtomCommandResult,
 } from "@t3tools/client-runtime/state/runtime";
 import {
+  buildSwarmCoordinatorPrompt,
   type ComposerSubmissionIntent,
   collapseExpandedComposerCursor,
+  parseSwarmCommand,
 } from "../../composer-logic";
+import { useRightPanelStore } from "../../rightPanelStore";
+import { useSwarmActions } from "../../state/swarm";
 import { type ChatMessage, DEFAULT_INTERACTION_MODE } from "../../types";
 import { recordPromptSent } from "../GitHubStarPrompt";
 import { stackedThreadToast, toastManager } from "../ui/toast";
@@ -324,6 +328,8 @@ interface ComposerSendInput {
   readonly onSideChat?: ((message: SideChatMessage | undefined) => Promise<boolean>) | undefined;
   /** Refuses `/side` with this reason and keeps the draft. */
   readonly sideChatDisabledReason: string | null;
+  readonly hasActiveSwarm?: boolean;
+  readonly onOpenSwarmPanel?: (() => void) | undefined;
   readonly handleNewThreadInActiveProject: () => void;
   readonly persistThreadSettingsForNextTurn: (input: {
     threadId: ThreadId;
@@ -417,6 +423,8 @@ export function useComposerSend(input: ComposerSendInput) {
     acknowledgeActiveThreadWoke,
     onSideChat,
     sideChatDisabledReason,
+    hasActiveSwarm,
+    onOpenSwarmPanel,
     handleNewThreadInActiveProject,
     persistThreadSettingsForNextTurn,
     linkCheckoutPullRequest,
@@ -437,6 +445,7 @@ export function useComposerSend(input: ComposerSendInput) {
   const refreshLocalStatus = useAtomCommand(vcsEnvironment.refreshLocalStatusForPicker, {
     reportFailure: false,
   });
+  const swarmActions = useSwarmActions(environmentId);
   const setComposerDraftPrompt = useComposerDraftStore((store) => store.setPrompt);
   const clearComposerDraftContent = useComposerDraftStore((store) => store.clearComposerContent);
   const sendToMultipleModels = useMultipleModelSend({
@@ -519,6 +528,37 @@ export function useComposerSend(input: ComposerSendInput) {
         return;
       }
       await onForkLatest(clearCommand);
+      return;
+    }
+
+    const swarmCommand =
+      !queuedRunEdit.isEditing && !directAnnotation ? parseSwarmCommand(promptAtSend) : null;
+    if (
+      swarmCommand !== null &&
+      (swarmCommand.kind === "board" || (swarmCommand.kind === "empty" && hasActiveSwarm === true))
+    ) {
+      if (onOpenSwarmPanel) {
+        onOpenSwarmPanel();
+      } else if (activeThread) {
+        useRightPanelStore.getState().open(scopeThreadRef(environmentId, activeThread.id), "swarm");
+      }
+      setComposerDraftPrompt(composerDraftTarget, "");
+      if (isCurrentRouteThread()) {
+        promptRef.current = "";
+        composerRef.current?.resetCursorState();
+      }
+      return;
+    }
+    if (swarmCommand !== null && swarmCommand.kind === "empty") {
+      toastManager.add(
+        stackedThreadToast({
+          type: "info",
+          title: m(msg("Provide a swarm goal")),
+          description: m(
+            msg("Type /swarm <goal> to start a swarm, or /swarm board to open an active board."),
+          ),
+        }),
+      );
       return;
     }
 
@@ -1059,8 +1099,40 @@ export function useComposerSend(input: ComposerSendInput) {
       return;
     }
     const threadIdForSend = activeThread.id;
+    let effectivePromptForSend = promptForSend;
+    if (swarmCommand?.kind === "start") {
+      sendInFlightRef.current = true;
+      const createdSwarm = await swarmActions
+        .createSwarm({
+          coordinatorThreadId: threadIdForSend,
+          projectId: activeProject.id,
+          title: swarmCommand.title,
+          goalPrompt: swarmCommand.goal,
+        })
+        .finally(() => {
+          sendInFlightRef.current = false;
+        });
+      if (createdSwarm === null || createdSwarm._tag === "Failure") {
+        if (createdSwarm !== null && !isAtomCommandInterrupted(createdSwarm)) {
+          const createdFailure = squashAtomCommandFailure(createdSwarm);
+          setThreadError(
+            threadIdForSend,
+            createdFailure instanceof Error
+              ? createdFailure.message
+              : m(msg("Could not start swarm.")),
+          );
+        }
+        return;
+      }
+      if (onOpenSwarmPanel) {
+        onOpenSwarmPanel();
+      } else {
+        useRightPanelStore.getState().open(scopeThreadRef(environmentId, threadIdForSend), "swarm");
+      }
+      effectivePromptForSend = buildSwarmCoordinatorPrompt(swarmCommand.goal, swarmCommand.title);
+    }
     const sendSnapshot = snapshotComposerSend({
-      prompt: promptForSend,
+      prompt: effectivePromptForSend,
       images: composerImages,
       files: composerFiles,
       terminalContexts: composerTerminalContexts,
@@ -1597,7 +1669,10 @@ export function useComposerSend(input: ComposerSendInput) {
       composerRef.current?.resetCursorState();
     }
 
-    const title = deriveComposerSendTitle(sendSnapshot, m);
+    const title =
+      swarmCommand?.kind === "start"
+        ? swarmCommand.title
+        : deriveComposerSendTitle(sendSnapshot, m);
     const threadCreateModelSelection = createModelSelection(
       ctxSelectedModelSelection.instanceId,
       ctxSelectedModel || activeProjectDefaultModelSelection?.model || DEFAULT_MODEL,

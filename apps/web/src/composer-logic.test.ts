@@ -8,12 +8,15 @@ import {
 import { describe, expect, it } from "vite-plus/test";
 
 import {
+  buildSwarmCoordinatorPrompt,
   clampCollapsedComposerCursor,
   collapseExpandedComposerCursor,
   composerSubmissionIntentForKey,
   composerStateAtPromptEnd,
+  deriveSwarmTitle,
   detectComposerTrigger,
   expandCollapsedComposerCursor,
+  parseSwarmCommand,
 } from "./composer-logic";
 import { carryDisplacedCustomAnswerIntoPrompt } from "./pendingUserInput";
 import { formatTerminalContextReference } from "./lib/terminalContext";
@@ -395,5 +398,41 @@ describe("assistant citation cursor offsets", () => {
       ).toBe(cursor);
     }
     expect(clampCollapsedComposerCursor(text, Number.POSITIVE_INFINITY)).toBe(collapsedLength);
+  });
+});
+
+describe("parseSwarmCommand", () => {
+  it("parses empty, board, and goal forms of /swarm", () => {
+    expect(parseSwarmCommand("/swarm")).toEqual({ kind: "empty" });
+    expect(parseSwarmCommand("   /SWARM   ")).toEqual({ kind: "empty" });
+    expect(parseSwarmCommand("/swarm board")).toEqual({ kind: "board" });
+    expect(parseSwarmCommand("  /Swarm   BOARD \n")).toEqual({ kind: "board" });
+    expect(parseSwarmCommand("/swarm Build OAuth login\nwith tests")).toEqual({
+      kind: "start",
+      goal: "Build OAuth login\nwith tests",
+      title: "Build OAuth login",
+    });
+  });
+
+  it("ignores non-swarm prompts and prefix lookalikes", () => {
+    expect(parseSwarmCommand("/swarming now")).toBeNull();
+    expect(parseSwarmCommand("please run /swarm later")).toBeNull();
+    expect(parseSwarmCommand("/side check this")).toBeNull();
+  });
+
+  it("truncates long derived titles and formats the coordinator directive", () => {
+    const longGoal =
+      "Refactor the entire distributed persistence layer and add exhaustive end-to-end tests across every adapter";
+    const title = deriveSwarmTitle(longGoal);
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(title.endsWith("…")).toBe(true);
+
+    const prompt = buildSwarmCoordinatorPrompt("Ship feature X", "Ship feature X");
+    expect(prompt).toContain("t3_swarm");
+    expect(prompt).toContain("t3_board_post");
+    expect(prompt).toContain("t3_board_read");
+    expect(prompt).toContain("t3_swarm_wait");
+    expect(prompt).toContain("Intelligence");
+    expect(prompt).toContain("Ship feature X");
   });
 });

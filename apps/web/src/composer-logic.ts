@@ -1,4 +1,5 @@
 import "./composer-markdown-math";
+import { mSource, msg } from "gt-react";
 import type { ClientSettings } from "@t3tools/contracts/settings";
 import type {
   AssistantCitation,
@@ -28,8 +29,55 @@ export {
   type ComposerTrigger,
   type ComposerTriggerKind,
 } from "@t3tools/shared/composerTrigger";
-export type ComposerSlashCommand = "model" | "side" | "btw" | "clear" | "fork";
+export type ComposerSlashCommand = "model" | "side" | "btw" | "clear" | "fork" | "swarm";
 export type ComposerSubmissionIntent = "foreground" | "background" | "next" | "alternate";
+
+export type ParsedSwarmCommand =
+  | { readonly kind: "board" }
+  | { readonly kind: "empty" }
+  | { readonly kind: "start"; readonly goal: string; readonly title: string };
+
+const SWARM_COMMAND_PATTERN = /^\s*\/swarm(?:$|\s+([\s\S]*))$/i;
+const MAX_SWARM_TITLE_LENGTH = 60;
+const DEFAULT_SWARM_TITLE = msg("Swarm");
+
+export function deriveSwarmTitle(goal: string): string {
+  const firstLine =
+    goal
+      .split(/\r?\n/)
+      .map((line) => line.replace(/\s+/g, " ").trim())
+      .find((line) => line.length > 0) ?? "";
+  if (firstLine.length === 0) return mSource(DEFAULT_SWARM_TITLE);
+  if (firstLine.length <= MAX_SWARM_TITLE_LENGTH) return firstLine;
+  return `${firstLine.slice(0, MAX_SWARM_TITLE_LENGTH - 1).trimEnd()}…`;
+}
+
+export function parseSwarmCommand(text: string): ParsedSwarmCommand | null {
+  const match = SWARM_COMMAND_PATTERN.exec(text);
+  if (!match) return null;
+  const rest = (match[1] ?? "").trim();
+  if (rest.length === 0) return { kind: "empty" };
+  if (rest.toLowerCase() === "board") return { kind: "board" };
+  return {
+    kind: "start",
+    goal: rest,
+    title: deriveSwarmTitle(rest),
+  };
+}
+
+export function buildSwarmCoordinatorPrompt(goal: string, swarmTitle: string): string {
+  const safeTitle = swarmTitle.replaceAll('"', "'");
+  return [
+    `<t3_swarm_launch title="${safeTitle}">`,
+    "You are the coordinator of this native T3 Swarm. The shared message board is live.",
+    "- Use `t3_swarm` (`add`, `status`, `models`, `model`, `kill`, `title`, `plan`) to spawn and manage specialized workers. Leave `model` unset (or use `auto: true`) so Intelligence automatically routes the best provider and model for each worker role.",
+    "- Use `t3_board_post` to coordinate via `@worker` or `@all`, `t3_board_read` to read updates, and `t3_swarm_wait` to park while waiting for worker replies.",
+    '- Give workers that edit files isolated workspaces (`workspace: "share"` or `"branch"`) with non-overlapping file ownership, verify their work, integrate results, and report the final outcome.',
+    "</t3_swarm_launch>",
+    "",
+    goal,
+  ].join("\n");
+}
 
 export function isPathSuggestionCurrent(
   searchTarget: ComposerPathSearchTarget,

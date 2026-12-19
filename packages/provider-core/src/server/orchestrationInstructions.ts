@@ -50,7 +50,8 @@ ${widgetRouting ? WIDGET_ROUTING : ""}${themeRouting ? THEME_ROUTING : ""}- ${
       ? `Asked by name to change what T3 Code's own sidebar thread rows show: \`t3_theme_set\` does that too`
       : `\`t3_theme_set\` also arranges T3 Code's own sidebar thread rows. Asked by name to change what they show: use it`
   }, never settings.json, and T3's source only when asked to edit it. Any other sidebar is the project's: edit its files.
-- T3 tools may load late. Try the name once before you call it absent.`,
+- T3 tools may load late. Try the name once before you call it absent.
+- T3 Swarm: only use \`t3_swarm\`, \`t3_board_post\`, \`t3_board_read\`, and \`t3_swarm_wait\` when the user invokes \`/swarm\` or you are a member of an active swarm. When adding workers, omit \`model\`/\`providerInstanceId\` (or pass \`model:"auto"\`) so Intelligence chooses the best quota-balanced model across providers; park with \`t3_swarm_wait\` instead of polling.`,
   `### Visuals and preview
 
 - Answer data with a trend or comparison with a chart and show any visual asked for here: pass an HTML file or inline HTML to \`html_preview\`, then \`html_render\`. A screenshot file or text reply doesn't show it. Never start a server for it. Local images: absolute paths, unresized. Page tools write only on user request. Never use them to show results. An image to post, send or use elsewhere: a \`.png\` file path, never \`html_render\`.

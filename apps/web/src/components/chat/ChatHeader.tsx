@@ -16,7 +16,7 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import { T, useGT, Var } from "gt-react";
-import { ChevronDownIcon } from "lucide-react";
+import { ChevronDownIcon, NetworkIcon } from "lucide-react";
 import {
   memo,
   useEffect,
@@ -69,6 +69,16 @@ interface ChatHeaderProps {
   onNewThreadInProject?: (() => void) | undefined;
   onOpenProjectSettings?: (() => void) | undefined;
   onFindInThread?: ((threadRef: ScopedThreadRef) => void) | undefined;
+  activeSwarm?:
+    | {
+        readonly title: string;
+        readonly workingCount: number;
+        readonly memberCount: number;
+        readonly isOpen: boolean;
+        readonly onOpen: () => void;
+      }
+    | null
+    | undefined;
 }
 
 function resolveRenameCommit(input: {
@@ -94,6 +104,7 @@ export const ChatHeader = memo(function ChatHeader({
   onNewThreadInProject,
   onOpenProjectSettings,
   onFindInThread,
+  activeSwarm,
 }: ChatHeaderProps) {
   const gt = useGT();
   const projects = useProjects();
@@ -454,6 +465,39 @@ export const ChatHeader = memo(function ChatHeader({
           ) : null}
         </WorkspaceBreadcrumbItem>
       </WorkspaceBreadcrumb>
+      {activeSwarm ? (
+        <SharedTooltipTrigger
+          render={
+            <button
+              type="button"
+              onClick={activeSwarm.onOpen}
+              aria-label={gt`Open swarm board: ${{ title: activeSwarm.title }}`}
+              className={cn(
+                "[-webkit-app-region:no-drag] inline-flex h-6 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2 text-xs font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                activeSwarm.isOpen
+                  ? "border-primary/40 bg-primary/10 text-foreground"
+                  : "border-border/70 bg-muted/40 text-muted-foreground hover:bg-accent hover:text-foreground",
+              )}
+            />
+          }
+          label={activeSwarm.title}
+        >
+          <span
+            className={cn(
+              "size-1.5 rounded-full",
+              activeSwarm.workingCount > 0 ? "bg-success animate-pulse" : "bg-warning",
+            )}
+            aria-hidden
+          />
+          <NetworkIcon className="size-3 shrink-0" />
+          <span>
+            <T>Swarm</T>
+          </span>
+          <span className="font-mono text-3xs tabular-nums text-muted-foreground">
+            {activeSwarm.workingCount}/{activeSwarm.memberCount}
+          </span>
+        </SharedTooltipTrigger>
+      ) : null}
       {isServerThread ? <GuestShareIndicator threadRef={activeThreadRef} /> : null}
     </div>
   );

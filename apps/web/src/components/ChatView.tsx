@@ -42,6 +42,8 @@ import {
 import { useTimelineRewind } from "./chat/useTimelineRewind";
 import { useThreadLifecycle } from "./chat/useThreadLifecycle";
 import { useRightPanelActions } from "./chat/useRightPanelActions";
+import { summarizeSwarmMemberCounts } from "./swarm/SwarmBoardPanel";
+import { useThreadSwarmSummary } from "../state/swarm";
 import { type TerminalLaunchContext, useChatTerminalActions } from "./chat/useChatTerminalActions";
 import { useComposerSend } from "./chat/useComposerSend";
 import { useComposerResume } from "./chat/useComposerResume";
@@ -2504,6 +2506,23 @@ export default function ChatView(props: ChatViewProps) {
       : hasActiveSubagents
         ? ("running" as const)
         : null;
+  const threadSwarmSummary = useThreadSwarmSummary(
+    isServerThread && !embedded ? environmentId : null,
+    isServerThread && !embedded ? activeThreadId : null,
+  );
+  const threadSwarmSnapshot = threadSwarmSummary.snapshot;
+  const hasActiveSwarm = threadSwarmSnapshot !== null;
+  const threadSwarmCounts = threadSwarmSnapshot
+    ? summarizeSwarmMemberCounts(threadSwarmSnapshot.members)
+    : null;
+  const swarmTabStatus =
+    threadSwarmCounts === null
+      ? null
+      : threadSwarmCounts.working > 0
+        ? ("working" as const)
+        : threadSwarmCounts.waiting > 0
+          ? ("waiting" as const)
+          : null;
   const proactiveSubagents =
     isServerThread && !embedded
       ? deriveProactiveSubagentsKey({
@@ -2938,6 +2957,7 @@ export default function ChatView(props: ChatViewProps) {
     addPullRequestSurfaceStable,
     addPullRequestsSurfaceStable,
     addSubagentsSurfaceStable,
+    addSwarmSurfaceStable,
     closePreviewPanelStable,
     copyRightPanelFilePathStable,
     createBrowserSurface,
@@ -3701,6 +3721,8 @@ export default function ChatView(props: ChatViewProps) {
     acknowledgeActiveThreadWoke,
     onSideChat: sideChat.available ? sendSideChatStable : undefined,
     sideChatDisabledReason,
+    hasActiveSwarm,
+    onOpenSwarmPanel: addSwarmSurfaceStable,
     handleNewThreadInActiveProject,
     persistThreadSettingsForNextTurn,
     linkCheckoutPullRequest,
@@ -4208,6 +4230,17 @@ export default function ChatView(props: ChatViewProps) {
                 ? { onOpenProjectSettings: handleOpenDraftProjectSettingsStable }
                 : {})}
               {...(threadFindEnabled ? { onFindInThread: openThreadFindStable } : {})}
+              activeSwarm={
+                threadSwarmSnapshot && threadSwarmCounts
+                  ? {
+                      title: threadSwarmSnapshot.swarm.title,
+                      workingCount: threadSwarmCounts.working,
+                      memberCount: threadSwarmCounts.active,
+                      isOpen: rightPanelOpen && renderedRightPanelSurface?.kind === "swarm",
+                      onOpen: addSwarmSurfaceStable,
+                    }
+                  : null
+              }
             />
           </header>
         )}
@@ -4929,6 +4962,7 @@ export default function ChatView(props: ChatViewProps) {
           onAddPullRequests={addPullRequestsSurfaceStable}
           onAddDevice={addDeviceSurfaceStable}
           onAddSubagents={isServerThread ? addSubagentsSurfaceStable : undefined}
+          onAddSwarm={isServerThread ? addSwarmSurfaceStable : undefined}
           onAddSideChat={sideChatsOffered ? openSideChatStable : undefined}
           browserAvailable={canOperatePreview && browserAvailable}
           terminalAvailable={activeProject !== null && canOperateTerminal}
@@ -4939,6 +4973,8 @@ export default function ChatView(props: ChatViewProps) {
           deviceAvailable={activeThreadRef !== null}
           subagentsAvailable={subagentsSurfaceAvailable}
           subagentsStatus={subagentsTabStatus}
+          swarmAvailable={hasActiveSwarm}
+          swarmStatus={swarmTabStatus}
           sideChatAvailable={sideChat.available}
           sideChatDisabledReason={sideChatDisabledReason}
         >

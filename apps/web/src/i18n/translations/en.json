@@ -5907,6 +5907,7 @@
   "cae675e4fe1f0bae": ["resets in ", ["duration"]],
   "57b9b005b24f55c5": "Plain text",
   "d09775b3946ffc98": "Assembly",
+  "879e4616c9c496c7": "Swarm",
   "2e90146a23faa738": "Ask anything. @ files, $ skills, / commands",
   "33d049d4935616a6": "Context menu",
   "e692e031f82cd6d3": "Editor",
@@ -8263,7 +8264,11 @@
           [
             "term",
             "select",
-            { "cr": "change request", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "change request",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -8272,7 +8277,11 @@
           [
             "term",
             "select",
-            { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }
+            {
+              "cr": "change requests",
+              "mr": "merge requests",
+              "other": "pull requests"
+            }
           ]
         ]
       }
@@ -9378,6 +9387,7 @@
   "5ccdfad88d67abce": "Thread breadcrumb",
   "e250dd3ecc9f364a": ["Open parent thread: ", ["title"]],
   "8db02b98d4297404": ["Thread actions for ", ["title"]],
+  "20384fff0c2a0b00": ["Open swarm board: ", ["title"]],
   "6776c8c65bce6d94": [
     "New thread in ",
     {
@@ -9393,6 +9403,7 @@
     },
     " through a linked environment."
   ],
+  "1435ad11b1e8a56b": "Swarm",
   "01b498bc46bc79d1": ["Preview ", ["name"]],
   "8efcc803cb1c777c": "Preview image",
   "83d23a73a0803165": "Audio unavailable",
@@ -11331,6 +11342,7 @@
   "fc03ea4f0b8998b7": "Same as /side",
   "18617c48ad63b6fb": "Fork from the last response",
   "cdba0f49a3696806": "Start a fresh session; earlier messages stay visible",
+  "2d21e55d62fcbde8": "Run a multi-agent T3 swarm with Intelligence model routing",
   "5b64e8bec77304dd": "Run provider command",
   "e9be2b28ba668425": [["scope"], " skill"],
   "574819fc38a37ad1": "Run provider skill",
@@ -11339,6 +11351,8 @@
   "a43cf2a1a5360b1d": ["No pull request matches ", ["query"], "."],
   "44de1e00d6788061": "No pull requests found in this repository.",
   "3dfea5720723bed0": "Could not resume thread.",
+  "62d60dc3fa9f0365": "Provide a swarm goal",
+  "bbb235ffe0bc4346": "Type /swarm <goal> to start a swarm, or /swarm board to open an active board.",
   "6d933a30db34b594": "Annotation attached to draft",
   "e6df81b10404ce9e": "Sending is unavailable right now. Finish the current action, then send.",
   "02da35530eecabd3": "Still sending your previous message.",
@@ -11370,6 +11384,7 @@
   "bae08e8a0a01c39a": "Send a message before you submit feedback.",
   "7d90f8c7db46c3e9": "Choose a project first",
   "b9d6cc05ed639b3c": "This draft no longer points to an available project.",
+  "f130707794334e08": "Could not start swarm.",
   "6526628c1a28d2a6": "Draft changed while preparing this message. Review it and send again.",
   "513b28420718a6d7": "Select a base branch before sending in New worktree mode.",
   "6a9c2e98a1163321": "Retry or remove failed uploads before sending.",
@@ -13418,7 +13433,17 @@
   "ec4bf0bce12d6b9c": "Linking...",
   "3e42814d5a07cf27": "Link",
   "2fa87a620c5db1e0": "Link pull request",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " wants to merge into ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " wants to merge into ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Could not save maintainer access",
   "0132728080519974": [
     "Failed to copy ",
@@ -15098,7 +15123,14 @@
   "90084d8fffa782d8": "Linked by you",
   "d7ed527e069220cf": "Created from this thread",
   "8f6d43742110dd63": "Linked by the agent",
-  "a3d03da7c8b9912e": ["linked", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "linked",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Found in the stack",
   "edd5611a96a67013": "Dismissed",
   "3d6039f3e56f6448": "Waiting for host state",
@@ -15130,10 +15162,24 @@
   "5f029a6440de2840": "Linked items unavailable",
   "f4c3f09d10b451b3": "The thread's environment is not available.",
   "d2645d42c8609ac7": [
-    ["count", "plural", { "one": [["count"], " linked"], "other": [["count"], " linked"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " linked"],
+        "other": [["count"], " linked"]
+      }
+    ]
   ],
   "5b244ccb8a5d771e": [
-    ["count", "plural", { "one": [["count"], " open"], "other": [["count"], " open"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " open"],
+        "other": [["count"], " open"]
+      }
+    ]
   ],
   "106c1bf3308a8c33": "Watching: the agent wakes when checks finish, someone comments, or the branch conflicts",
   "15a560968264b0ed": "Open",
@@ -15824,7 +15870,16 @@
   "e05df18a60c4310e": "Shared policy",
   "1a242d5421628927": "Controls whether background work may run after a subscribed interval fires.",
   "77fdf9a4e5c0285d": "Refresh remote branch status in the background.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "second", "other": "seconds" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "second",
+        "other": "seconds"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Provider health interval",
   "bae66b38e31db722": "Refresh provider availability, versions, and auth state. Model catalog updates follow Provider update checks.",
   "4105164e21ea3baf": "Host power monitor",
@@ -21821,6 +21876,83 @@
     ["version"],
     " again from the update button."
   ],
+  "7c24754fe77b45de": ["State: ", ["state"]],
+  "e16f73b99c374735": ["Mention @", ["name"], " in board input"],
+  "2a801bcd2fcbb919": ["Open thread for @", ["name"]],
+  "5bd76305f4733f8e": ["Open @", ["name"], " thread"],
+  "f663931b47ef09fe": ["Switch model with Intelligence for @", ["name"]],
+  "47ba4abd5020e47d": ["Auto-switch model via Intelligence for @", ["name"]],
+  "b2384744c6e73067": ["Kill @", ["name"]],
+  "9752f229199a1d6a": ["Intelligence route: ", ["route"], " (", ["id"], ")"],
+  "7afa10fd2ad7f6cc": ["Intelligence route: ", ["route"]],
+  "49d4969bd88ca8ee": "Intelligence",
+  "8e71f7ba8fae01ff": ["Workspace: ", ["mode"]],
+  "7680399ad5c66a63": "Refresh swarm",
+  "f56b53604bfd63f1": "Swarm roster",
+  "9001188e7643cae8": "Swarm message board",
+  "5b574d2b16bb1fd1": "Steer swarm (@worker ... or @all ...)",
+  "bfd1ca28f164f295": "Post message to swarm board",
+  "d330f91f631adf3f": "Send board message",
+  "6c3a425c2d2d1c26": ["Could not switch model for @", ["name"]],
+  "71863cf3509073cd": ["Could not kill @", ["name"]],
+  "2d8b9f27d45e5423": "Could not post to swarm board",
+  "afd13bfb3a751a4e": "current",
+  "53e4afb7be07334b": [
+    "read #",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "160a94d6afdef668": "Loading swarm board…",
+  "193944f0a85d8bdd": "No active swarm on this thread",
+  "8c670456b721e509": [
+    "Run ",
+    {
+      "t": "span",
+      "i": 1,
+      "c": "/swarm <goal>"
+    },
+    " in the composer to launch a multi-agent T3 swarm with Intelligence model routing."
+  ],
+  "d56748b94899e238": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " working / ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " waiting"
+  ],
+  "0b0605ea6b5efd90": [
+    "· ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " stopped"
+  ],
+  "c56c17965d7fd212": [
+    "· ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " killed"
+  ],
+  "5dcae81467692bcb": "Roster",
+  "8b1235abaa2990e6": "Board Feed",
+  "f587333b56ca441d": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " posts"
+  ],
+  "402ce855c6402f26": "No board messages yet. Use the bar below to post a directive.",
   "9e415f0ae5ad30e1": "Provider update interrupted",
   "aed147971ae54e39": "Failed to copy",
   "6f1987ad33d55517": [["label"], " saturation and brightness"],
@@ -23097,9 +23229,12 @@
   "0419a86dcbff1088": "beta popout pop out detach floating standalone thread window",
   "1157f537c401b4c1": "Show subagents",
   "812a2837be6f89a7": "This thread has no subagents yet.",
+  "7061ba946cfacda6": "This thread has no active swarm yet. Run /swarm <goal> to start one.",
   "af78759c2937cec5": "No subagents in this thread yet.",
+  "88b99dfc2e14a1be": "No active swarm in this thread yet.",
   "9a471246c0b75e69": "Subagents",
   "87c43dba480dd8e0": "Watch and open subagents running for this thread.",
+  "582515ccfe60f6a3": "Watch and steer the multi-agent swarm board.",
   "37369a29116b293b": "Back to subagents",
   "8d085c9ed0273724": "Stop entire workflow",
   "e7f34f4a3a1ad8ad": "Stop subagent",
@@ -23419,8 +23554,23 @@
   "a0a40e4f3b7652dd": [["label"], " entries"],
   "6bfbb7478e35f0f6": "dictionary",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" ", "via", " ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " ",
+        "via",
+        " ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Couldn't insert skill instructions. Choose a complete, readable local skill file.",
   "c626556267b04869": "Dictation wasn’t sent. Secure or remove the keys in the original draft, then send again.",
@@ -23444,11 +23594,21 @@
     " owner in Source control settings."
   ],
   "a21254b9f28477f8": [["label"], " account for ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Default (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Default (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Default",
   "9074ac3bf0bf490a": [
     "This login is no longer signed in, so ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " uses the default account."
   ],
   "4e1b110c75783939": "Clear override",

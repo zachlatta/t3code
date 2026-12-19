@@ -68,6 +68,7 @@ const SIDE_COMMAND_DESCRIPTION = msg("Ask a side question in a new side chat");
 const BTW_COMMAND_DESCRIPTION = msg("Same as /side");
 const FORK_COMMAND_DESCRIPTION = msg("Fork from the last response");
 const CLEAR_COMMAND_DESCRIPTION = msg("Start a fresh session; earlier messages stay visible");
+const SWARM_COMMAND_DESCRIPTION = msg("Run a multi-agent T3 swarm with Intelligence model routing");
 const EMPTY_PULL_REQUEST_LIST_TARGETS: ReadonlyArray<EnvironmentQueryTarget<PullRequestListInput>> =
   [];
 
@@ -286,6 +287,13 @@ export function useComposerMenuItems({
           command: "model",
           label: "/model",
           description: messages(MODEL_COMMAND_DESCRIPTION),
+        },
+        {
+          id: "slash:swarm",
+          type: "slash-command",
+          command: "swarm",
+          label: "/swarm",
+          description: messages(SWARM_COMMAND_DESCRIPTION),
         },
         ...(sideChatAvailable
           ? ([

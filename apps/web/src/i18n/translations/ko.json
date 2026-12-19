@@ -5583,6 +5583,7 @@
   "cae675e4fe1f0bae": [["duration"], " 후 초기화"],
   "57b9b005b24f55c5": "일반 텍스트",
   "d09775b3946ffc98": "어셈블리",
+  "879e4616c9c496c7": "Swarm",
   "2e90146a23faa738": "무엇이든 물어보세요. @ 파일, $ 스킬, / 명령",
   "33d049d4935616a6": "컨텍스트 메뉴",
   "e692e031f82cd6d3": "편집기",
@@ -7838,7 +7839,15 @@
       "plural",
       {
         "other": [
-          ["term", "select", { "cr": "변경 요청", "mr": "병합 요청", "other": "풀 리퀘스트" }],
+          [
+            "term",
+            "select",
+            {
+              "cr": "변경 요청",
+              "mr": "병합 요청",
+              "other": "풀 리퀘스트"
+            }
+          ],
           " ",
           ["count"],
           "개"
@@ -8919,6 +8928,7 @@
   "5ccdfad88d67abce": "스레드 탐색 경로",
   "e250dd3ecc9f364a": ["상위 스레드 열기: ", ["title"]],
   "8db02b98d4297404": [["title"], " 스레드 작업"],
+  "20384fff0c2a0b00": ["Open swarm board: ", ["title"]],
   "6776c8c65bce6d94": [
     {
       "i": 1,
@@ -8934,6 +8944,7 @@
     },
     "의 에이전트가 시작했습니다."
   ],
+  "1435ad11b1e8a56b": "Swarm",
   "01b498bc46bc79d1": [["name"], " 미리 보기"],
   "8efcc803cb1c777c": "이미지 미리 보기",
   "83d23a73a0803165": "오디오를 사용할 수 없음",
@@ -10832,6 +10843,7 @@
   "fc03ea4f0b8998b7": "/side와 같음",
   "18617c48ad63b6fb": "마지막 응답에서 포크",
   "cdba0f49a3696806": "새 세션 시작. 이전 메시지는 계속 표시됨",
+  "2d21e55d62fcbde8": "Run a multi-agent T3 swarm with Intelligence model routing",
   "5b64e8bec77304dd": "제공자 명령 실행",
   "e9be2b28ba668425": [["scope"], " 스킬"],
   "574819fc38a37ad1": "제공자 스킬 실행",
@@ -10840,6 +10852,8 @@
   "a43cf2a1a5360b1d": [["query"], "와(과) 일치하는 풀 리퀘스트가 없습니다."],
   "44de1e00d6788061": "이 저장소에서 풀 리퀘스트를 찾을 수 없습니다.",
   "3dfea5720723bed0": "스레드를 재개할 수 없습니다.",
+  "62d60dc3fa9f0365": "Provide a swarm goal",
+  "bbb235ffe0bc4346": "Type /swarm <goal> to start a swarm, or /swarm board to open an active board.",
   "6d933a30db34b594": "초안에 주석이 첨부됨",
   "e6df81b10404ce9e": "지금은 보낼 수 없습니다. 현재 작업을 마친 후 보내세요.",
   "02da35530eecabd3": "이전 메시지를 아직 보내는 중입니다.",
@@ -10871,6 +10885,7 @@
   "bae08e8a0a01c39a": "피드백을 제출하기 전에 메시지를 보내세요.",
   "7d90f8c7db46c3e9": "먼저 프로젝트를 선택하세요",
   "b9d6cc05ed639b3c": "이 초안은 더 이상 사용 가능한 프로젝트를 가리키지 않습니다.",
+  "f130707794334e08": "Could not start swarm.",
   "6526628c1a28d2a6": "이 메시지를 준비하는 동안 초안이 변경되었습니다. 검토한 후 다시 보내세요.",
   "513b28420718a6d7": "새 워크트리 모드에서 보내기 전에 기본 브랜치를 선택하세요.",
   "6a9c2e98a1163321": "보내기 전에 실패한 업로드를 다시 시도하거나 제거하세요.",
@@ -12891,9 +12906,15 @@
   "3e42814d5a07cf27": "연결",
   "2fa87a620c5db1e0": "풀 리퀘스트 연결",
   "d623762e04508b76": [
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " 님이 ",
-    { "i": 2, "v": "v" },
+    {
+      "i": 2,
+      "v": "v"
+    },
     "(으)로 병합하려고 합니다"
   ],
   "0c29d9cc83d6b7a4": "관리자 액세스를 저장할 수 없습니다",
@@ -14442,7 +14463,14 @@
   "90084d8fffa782d8": "내가 연결함",
   "d7ed527e069220cf": "이 스레드에서 생성됨",
   "8f6d43742110dd63": "에이전트가 연결함",
-  "a3d03da7c8b9912e": [{ "i": 1, "v": "v" }, " ", "연결됨"],
+  "a3d03da7c8b9912e": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    "연결됨"
+  ],
   "3b86a20ad2f01d95": "스택에서 발견됨",
   "edd5611a96a67013": "무시됨",
   "3d6039f3e56f6448": "호스트 상태 대기 중",
@@ -14474,8 +14502,24 @@
   "4b45e056cfaefaf6": "스레드에서 제외",
   "5f029a6440de2840": "연결된 항목을 사용할 수 없음",
   "f4c3f09d10b451b3": "스레드의 환경을 사용할 수 없습니다.",
-  "d2645d42c8609ac7": [["count", "plural", { "other": [["count"], "개 연결됨"] }]],
-  "5b244ccb8a5d771e": [["count", "plural", { "other": [["count"], "개 열림"] }]],
+  "d2645d42c8609ac7": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], "개 연결됨"]
+      }
+    ]
+  ],
+  "5b244ccb8a5d771e": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], "개 열림"]
+      }
+    ]
+  ],
   "106c1bf3308a8c33": "지켜보는 중: 검사가 끝나거나, 누군가 댓글을 달거나, 브랜치가 충돌하면 에이전트가 깨어납니다",
   "15a560968264b0ed": "열기",
   "a4e0e1e0bad3dcd8": "연결된 풀 리퀘스트 없음",
@@ -15122,7 +15166,15 @@
   "e05df18a60c4310e": "공유 정책",
   "1a242d5421628927": "구독한 간격이 도래한 후 백그라운드 작업 실행 여부를 제어합니다.",
   "77fdf9a4e5c0285d": "백그라운드에서 원격 브랜치 상태를 새로 고칩니다.",
-  "f611fca39aa67e8f": [["count", "plural", { "other": "초" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "other": "초"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "제공자 상태 확인 간격",
   "bae66b38e31db722": "제공자 사용 가능 여부, 버전, 인증 상태를 새로 고칩니다. 모델 카탈로그 업데이트는 제공자 업데이트 확인을 따릅니다.",
   "4105164e21ea3baf": "호스트 전원 모니터",
@@ -20997,6 +21049,83 @@
     ["version"],
     "을(를) 다시 설치하세요."
   ],
+  "7c24754fe77b45de": ["State: ", ["state"]],
+  "e16f73b99c374735": ["Mention @", ["name"], " in board input"],
+  "2a801bcd2fcbb919": ["Open thread for @", ["name"]],
+  "5bd76305f4733f8e": ["Open @", ["name"], " thread"],
+  "f663931b47ef09fe": ["Switch model with Intelligence for @", ["name"]],
+  "47ba4abd5020e47d": ["Auto-switch model via Intelligence for @", ["name"]],
+  "b2384744c6e73067": ["Kill @", ["name"]],
+  "9752f229199a1d6a": ["Intelligence route: ", ["route"], " (", ["id"], ")"],
+  "7afa10fd2ad7f6cc": ["Intelligence route: ", ["route"]],
+  "49d4969bd88ca8ee": "Intelligence",
+  "8e71f7ba8fae01ff": ["Workspace: ", ["mode"]],
+  "7680399ad5c66a63": "Refresh swarm",
+  "f56b53604bfd63f1": "Swarm roster",
+  "9001188e7643cae8": "Swarm message board",
+  "5b574d2b16bb1fd1": "Steer swarm (@worker ... or @all ...)",
+  "bfd1ca28f164f295": "Post message to swarm board",
+  "d330f91f631adf3f": "Send board message",
+  "6c3a425c2d2d1c26": ["Could not switch model for @", ["name"]],
+  "71863cf3509073cd": ["Could not kill @", ["name"]],
+  "2d8b9f27d45e5423": "Could not post to swarm board",
+  "afd13bfb3a751a4e": "current",
+  "53e4afb7be07334b": [
+    "read #",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "160a94d6afdef668": "Loading swarm board…",
+  "193944f0a85d8bdd": "No active swarm on this thread",
+  "8c670456b721e509": [
+    "Run ",
+    {
+      "t": "span",
+      "i": 1,
+      "c": "/swarm <goal>"
+    },
+    " in the composer to launch a multi-agent T3 swarm with Intelligence model routing."
+  ],
+  "d56748b94899e238": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " working / ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " waiting"
+  ],
+  "0b0605ea6b5efd90": [
+    "· ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " stopped"
+  ],
+  "c56c17965d7fd212": [
+    "· ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " killed"
+  ],
+  "5dcae81467692bcb": "Roster",
+  "8b1235abaa2990e6": "Board Feed",
+  "f587333b56ca441d": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " posts"
+  ],
+  "402ce855c6402f26": "No board messages yet. Use the bar below to post a directive.",
   "9e415f0ae5ad30e1": "제공자 업데이트가 중단되었습니다",
   "aed147971ae54e39": "복사하지 못했습니다",
   "6f1987ad33d55517": [["label"], " 채도 및 밝기"],
@@ -22194,9 +22323,12 @@
   "0419a86dcbff1088": "beta 팝아웃 분리 플로팅 독립 스레드 창",
   "1157f537c401b4c1": "서브에이전트 표시",
   "812a2837be6f89a7": "이 스레드에는 아직 서브에이전트가 없습니다.",
+  "7061ba946cfacda6": "This thread has no active swarm yet. Run /swarm <goal> to start one.",
   "af78759c2937cec5": "이 스레드에는 아직 서브에이전트가 없습니다.",
+  "88b99dfc2e14a1be": "No active swarm in this thread yet.",
   "9a471246c0b75e69": "서브에이전트",
   "87c43dba480dd8e0": "이 스레드에서 실행 중인 서브에이전트를 확인하고 엽니다.",
+  "582515ccfe60f6a3": "Watch and steer the multi-agent swarm board.",
   "37369a29116b293b": "서브에이전트 목록으로 돌아가기",
   "8d085c9ed0273724": "전체 워크플로 중지",
   "e7f34f4a3a1ad8ad": "서브에이전트 중지",
@@ -22381,8 +22513,24 @@
   "f98a3eced4876b0c": "취미와 생활",
   "99787fcc8906b220": "이모지",
   "9f218771174cc38d": "모노그램",
-  "d181b3bad4079daa": [["count", "plural", { "other": ["T3 피드백 ", ["count"], "건을 작성함"] }]],
-  "e7c9da1231bedb7a": [["count", "plural", { "other": ["T3 피드백 ", ["count"], "건 작성 시도"] }]],
+  "d181b3bad4079daa": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 피드백 ", ["count"], "건을 작성함"]
+      }
+    ]
+  ],
+  "e7c9da1231bedb7a": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 피드백 ", ["count"], "건 작성 시도"]
+      }
+    ]
+  ],
   "99d5c1ebf7b55fa5": [
     [
       "status",
@@ -22397,8 +22545,24 @@
       }
     ]
   ],
-  "7691b8f075264bbf": [["count", "plural", { "other": ["T3 도구 ", ["count"], "회 검색함"] }]],
-  "8da6d26f2524bdc3": [["count", "plural", { "other": ["T3 도구 검색 ", ["count"], "회 시도"] }]],
+  "7691b8f075264bbf": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 도구 ", ["count"], "회 검색함"]
+      }
+    ]
+  ],
+  "8da6d26f2524bdc3": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 도구 검색 ", ["count"], "회 시도"]
+      }
+    ]
+  ],
   "0bbbf11cb77ddc50": [
     [
       "status",
@@ -22472,8 +22636,21 @@
   "a0a40e4f3b7652dd": [["label"], " 항목"],
   "6bfbb7478e35f0f6": "사전",
   "08af79b31299d04c": [
-    { "t": "span", "i": 2, "c": [{ "i": 3, "v": "v" }, "을(를) 통한 "] },
-    { "i": 1, "v": "v" }
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        {
+          "i": 3,
+          "v": "v"
+        },
+        "을(를) 통한 "
+      ]
+    },
+    {
+      "i": 1,
+      "v": "v"
+    }
   ],
   "1d39176684bf17b3": "스킬 지침을 삽입하지 못했습니다. 완전하고 읽을 수 있는 로컬 스킬 파일을 선택하세요.",
   "c626556267b04869": "받아쓰기 내용이 전송되지 않았습니다. 원래 초안에서 키를 안전하게 저장하거나 삭제한 후 다시 보내세요.",
@@ -22496,11 +22673,21 @@
     " 소유자 설정을 따릅니다."
   ],
   "a21254b9f28477f8": [["repository"], "에 대한 ", ["label"], " 계정"],
-  "ee6b90e6f14ca6b5": ["기본값(", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "기본값(",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "기본값",
   "9074ac3bf0bf490a": [
     "이 로그인이 더 이상 로그인되어 있지 않아 ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     "은(는) 기본 계정을 사용합니다."
   ],
   "4e1b110c75783939": "재정의 해제",

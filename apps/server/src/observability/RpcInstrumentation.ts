@@ -293,6 +293,14 @@ const RPC_AGGREGATES = {
   [WS_METHODS.subscribeServerConfig]: "server",
   [WS_METHODS.subscribeServerLifecycle]: "server",
   [WS_METHODS.subscribeAuthAccess]: "auth",
+  [WS_METHODS.swarmGet]: "swarm",
+  [WS_METHODS.swarmList]: "swarm",
+  [WS_METHODS.swarmCreate]: "swarm",
+  [WS_METHODS.swarmPostMessage]: "swarm",
+  [WS_METHODS.swarmKillMember]: "swarm",
+  [WS_METHODS.swarmSwitchModel]: "swarm",
+  [WS_METHODS.swarmSuggestModels]: "swarm",
+  [WS_METHODS.subscribeSwarm]: "swarm",
 } as const satisfies Readonly<Record<WsRpcMethod, string>>;
 
 const RPC_SPAN_PREFIX = "ws.rpc";

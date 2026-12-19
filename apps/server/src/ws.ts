@@ -24,6 +24,7 @@ import * as PeerLinkRequests from "./peer/PeerLinkRequests.ts";
 import * as PeerLinks from "./peer/PeerLinks.ts";
 import * as PeerThreadRelay from "./peer/PeerThreadRelay.ts";
 import * as ThreadHandoff from "./peer/handoff/ThreadHandoff.ts";
+import * as SwarmService from "./swarm/SwarmService.ts";
 
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -1286,6 +1287,18 @@ const TERMINAL_WS_RPC_TAGS = [
 ] as const;
 export const TerminalWsRpcGroup = pickServerWsRpcGroup(TERMINAL_WS_RPC_TAGS);
 
+const SWARM_WS_RPC_TAGS = [
+  WS_METHODS.swarmGet,
+  WS_METHODS.swarmList,
+  WS_METHODS.swarmCreate,
+  WS_METHODS.swarmPostMessage,
+  WS_METHODS.swarmKillMember,
+  WS_METHODS.swarmSwitchModel,
+  WS_METHODS.swarmSuggestModels,
+  WS_METHODS.subscribeSwarm,
+] as const;
+const SwarmWsRpcGroup = pickServerWsRpcGroup(SWARM_WS_RPC_TAGS);
+
 const EXTRACTED_WS_RPC_TAGS = new Set<string>([
   ...SERVER_CONFIG_WS_RPC_TAGS,
   ...SERVER_LIFECYCLE_TELEMETRY_WS_RPC_TAGS,
@@ -1294,6 +1307,7 @@ const EXTRACTED_WS_RPC_TAGS = new Set<string>([
   ...ORCHESTRATION_DISPATCH_WS_RPC_TAGS,
   ...VCS_STATUS_AND_WORKSPACE_WS_RPC_TAGS,
   ...TERMINAL_WS_RPC_TAGS,
+  ...SWARM_WS_RPC_TAGS,
 ]);
 type ExtractedWsRpcTag =
   | (typeof SERVER_CONFIG_WS_RPC_TAGS)[number]
@@ -1302,7 +1316,8 @@ type ExtractedWsRpcTag =
   | (typeof ORCHESTRATION_READ_WS_RPC_TAGS)[number]
   | (typeof ORCHESTRATION_DISPATCH_WS_RPC_TAGS)[number]
   | (typeof VCS_STATUS_AND_WORKSPACE_WS_RPC_TAGS)[number]
-  | (typeof TERMINAL_WS_RPC_TAGS)[number];
+  | (typeof TERMINAL_WS_RPC_TAGS)[number]
+  | (typeof SWARM_WS_RPC_TAGS)[number];
 type RemainingWsRpc = Exclude<ServerWsRpc, { readonly _tag: ExtractedWsRpcTag }>;
 
 // RpcGroup.toLayer derives each handler's requirements by scanning every RPC in
@@ -3266,6 +3281,23 @@ export const layerVcsStatusAndWorkspaceWsRpc = VcsStatusAndWorkspaceWsRpcGroup.t
   }),
 );
 
+const layerSwarmWsRpc = SwarmWsRpcGroup.toLayer(
+  Effect.gen(function* () {
+    const swarmService = yield* SwarmService.SwarmService;
+    return SwarmWsRpcGroup.of({
+      [WS_METHODS.swarmGet]: (input) => swarmService.getSwarmSnapshot(input),
+      [WS_METHODS.swarmList]: (input) =>
+        swarmService.listSwarms(input.projectId).pipe(Effect.map((swarms) => ({ swarms }))),
+      [WS_METHODS.swarmCreate]: (input) => swarmService.createOrEnsureSwarm(input),
+      [WS_METHODS.swarmPostMessage]: (input) => swarmService.publishMessageFromUi(input),
+      [WS_METHODS.swarmKillMember]: (input) => swarmService.killMemberFromUi(input),
+      [WS_METHODS.swarmSwitchModel]: (input) => swarmService.switchModelFromUi(input),
+      [WS_METHODS.swarmSuggestModels]: (input) => swarmService.suggestModels(input),
+      [WS_METHODS.subscribeSwarm]: (input) => swarmService.streamSwarm(input),
+    });
+  }),
+);
+
 export const layerTerminalWsRpc = TerminalWsRpcGroup.toLayer(
   Effect.gen(function* () {
     const threadManagement = yield* ThreadManagementService.ThreadManagementService;
@@ -3343,6 +3375,7 @@ const layerWsRpc = (
     }),
     layerVcsStatusAndWorkspaceWsRpc,
     layerTerminalWsRpc,
+    layerSwarmWsRpc,
     Layer.effectContext(
       Effect.gen(function* () {
         const currentSessionId = currentSession.sessionId;
@@ -5188,6 +5221,7 @@ export const layer = Layer.unwrap(
     const peerThreadRelay = yield* PeerThreadRelay.PeerThreadRelay;
     const peerClientPairing = yield* PeerClientPairing.PeerClientPairing;
     const threadHandoff = yield* ThreadHandoff.ThreadHandoff;
+    const swarmService = yield* SwarmService.SwarmService;
     const sql = yield* SqlClient.SqlClient;
     return makeWsRoute((connection) =>
       RpcServer.make(ServerWsRpcGroup, WS_RPC_SERVER_OPTIONS).pipe(
@@ -5238,6 +5272,7 @@ export const layer = Layer.unwrap(
               Layer.provide(Layer.succeed(PeerThreadRelay.PeerThreadRelay, peerThreadRelay)),
               Layer.provide(Layer.succeed(PeerClientPairing.PeerClientPairing, peerClientPairing)),
               Layer.provide(Layer.succeed(ThreadHandoff.ThreadHandoff, threadHandoff)),
+              Layer.provide(Layer.succeed(SwarmService.SwarmService, swarmService)),
               Layer.provide(
                 SourceControlDiscovery.layer.pipe(
                   Layer.provide(

@@ -270,6 +270,14 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.subscribeServerConfig]: AuthOrchestrationReadScope,
   [WS_METHODS.subscribeServerLifecycle]: AuthOrchestrationReadScope,
   [WS_METHODS.subscribeAuthAccess]: AuthAccessReadScope,
+  [WS_METHODS.swarmGet]: AuthOrchestrationReadScope,
+  [WS_METHODS.swarmList]: AuthOrchestrationReadScope,
+  [WS_METHODS.swarmCreate]: AuthOrchestrationOperateScope,
+  [WS_METHODS.swarmPostMessage]: AuthOrchestrationOperateScope,
+  [WS_METHODS.swarmKillMember]: AuthOrchestrationOperateScope,
+  [WS_METHODS.swarmSwitchModel]: AuthOrchestrationOperateScope,
+  [WS_METHODS.swarmSuggestModels]: AuthOrchestrationReadScope,
+  [WS_METHODS.subscribeSwarm]: AuthOrchestrationReadScope,
 } as const satisfies Readonly<Record<WsRpcMethod, AuthEnvironmentScope>>;
 
 export function requiredScopeForRpcMethod(method: string): AuthEnvironmentScope {

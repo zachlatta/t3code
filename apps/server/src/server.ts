@@ -146,6 +146,9 @@ import * as ProcessRunner from "./processRunner.ts";
 import * as GitManager from "./git/GitManager.ts";
 import * as EnvironmentTheme from "./environmentTheme.ts";
 import * as HomeWidgets from "./homeWidgets.ts";
+import * as IntelligenceModelRouter from "./swarm/IntelligenceModelRouter.ts";
+import * as SwarmService from "./swarm/SwarmService.ts";
+import * as SwarmStore from "./swarm/SwarmStore.ts";
 import * as Keybindings from "./keybindings.ts";
 import * as ServerRuntimeStartup from "./serverRuntimeStartup.ts";
 import * as ServerOwnership from "./serverOwnership.ts";
@@ -1078,6 +1081,18 @@ const layerMakeRoutes = Layer.mergeAll(
     Layer.mergeAll(PeerForwarding.layer, PeerThreadRelay.layer, PeerClientPairing.layer).pipe(
       Layer.provideMerge(PeerMcpClient.layer),
       Layer.provideMerge(PeerLinks.layer),
+    ),
+  ),
+  // Native T3 Swarm: shared by clients (WebSocket) and agents (/mcp), with background run observer.
+  Layer.provide(
+    Layer.effectDiscard(
+      Effect.gen(function* () {
+        yield* (yield* SwarmService.SwarmService).start();
+      }),
+    ).pipe(
+      Layer.provideMerge(SwarmService.layer),
+      Layer.provideMerge(SwarmStore.layer),
+      Layer.provideMerge(IntelligenceModelRouter.IntelligenceModelRouterLive()),
     ),
   ),
   // Grouped because `.pipe` is only typed up to 20 steps.
